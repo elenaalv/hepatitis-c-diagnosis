@@ -1,0 +1,17 @@
+# entorno y caches
+hpenv/
+__pycache__/
+.ipynb_checkpoints/
+
+# sistema
+.DS_Store
+
+# logs temporales
+*.log
+
+# ficheros binarios/modelos pesados (opcional)
+*.pkl
+*.joblib
+
+# variables de entorno
+.env

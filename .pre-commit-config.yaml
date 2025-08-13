@@ -1,0 +1,33 @@
+# .pre-commit-config.yaml
+# Configuración de pre-commit para mantener el código limpio y consistente
+
+repos:
+  # Hooks básicos para limpieza de ficheros
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: end-of-file-fixer        # Asegura salto de línea al final de archivo
+      - id: trailing-whitespace      # Elimina espacios en blanco al final de línea
+      - id: check-yaml               # Valida formato de archivos YAML
+      - id: check-added-large-files  # Evita subir archivos gigantes por error
+
+  # Formateador de código Python (Black)
+  - repo: https://github.com/psf/black
+    rev: 24.8.0
+    hooks:
+      - id: black
+        args: [--line-length=100]
+
+  # Linter rápido (Ruff)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.7
+    hooks:
+      - id: ruff
+        args: [--fix]
+
+  # Ordenador de imports (isort)
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        args: [--profile=black, --line-length=150]
